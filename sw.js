@@ -17,6 +17,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
   const scope = new URL(self.registration.scope).pathname;
+  // the app itself: always ask the server first (a home-screen app kept showing an old version from the cache)
+  if (e.request.mode === 'navigate' || /\.(js|html|webmanifest)$/.test(u.pathname) || u.pathname === scope) { e.respondWith(fetch(e.request, { cache: 'no-cache' }).catch(() => fetch(e.request))); return; }
   if (!u.pathname.startsWith(scope + 'plans/') || u.pathname.endsWith('/key.json')) return;
   e.respondWith((async () => {
     if (!key) key = await idbKey();
