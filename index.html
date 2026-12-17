@@ -78,6 +78,7 @@ label.chk{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
 .tools .sep{width:1px;background:rgba(0,0,0,.15)}
 #hint{position:absolute;bottom:14px;inset-inline-end:14px;background:rgba(11,31,75,.92);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;max-width:340px;z-index:5;line-height:1.45}
 #hint b{color:#ffd0e1}
+#hint{pointer-events:none} /* a tip never blocks the walk stick or a click on the model under it */
 #stage #mini{position:absolute;top:64px;inset-inline-end:14px;border-radius:12px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.2);z-index:5;display:none;cursor:crosshair}
 #where{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:rgba(11,31,75,.88);color:#fff;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:600;z-index:5;display:none;white-space:nowrap}
 .joy{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(11,31,75,.15),rgba(11,31,75,.45));border:2px solid rgba(255,255,255,.75);z-index:6;display:none;touch-action:none;cursor:grab;box-shadow:0 4px 18px rgba(0,0,0,.3)}
@@ -120,7 +121,7 @@ body.touring #where{top:max(64px,env(safe-area-inset-top))}
 #sheetv .svh span{display:flex;gap:6px}#sheetv .svh button{min-width:44px}
 #sheetv canvas{flex:1;width:100%;min-height:0;touch-action:none;cursor:grab}
 .btab{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}.btab th{text-align:start;color:var(--mute);font-weight:600;padding:4px 4px;border-bottom:1px solid var(--line)}.btab td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}.btab td small{display:block;color:var(--mute);font-size:12px}.btab td b{word-break:break-all;font-weight:600}
-.btab select,.btab input{min-height:36px;font-size:14px;padding:4px 6px}.ftab input{width:84px}
+.btab select,.btab input{min-height:36px;font-size:14px;padding:4px 6px}.btab select{min-width:8.5em} /* floor names (קומה 0.5-) were clipped */.ftab input{width:84px}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin:1px 0}.tag.ok{background:light-dark(#e3f5ea,#12301f);color:var(--ok)}
 .btnrow.wrap{flex-wrap:wrap}
 #floors{top:132px;bottom:auto;right:14px;left:auto;inset-inline-start:auto;flex-direction:column;flex-wrap:nowrap;max-width:none}#floors button{min-width:48px}#floors button.ghost{opacity:.45}
