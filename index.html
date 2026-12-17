@@ -462,7 +462,7 @@ body:not(.touring) #stage #mini{top:auto;bottom:76px;right:14px;left:auto;inset-
     <img src="icon-192.png" alt="" style="width:72px;height:72px;border-radius:18px;margin-bottom:14px">
     <h1 style="font-size:24px;margin:0 0 6px">מבנה 3D</h1>
     <p style="margin:0 0 18px;opacity:.75;font-size:15px">האפליקציה נעולה. הקלד את קוד הכניסה.</p>
-    <input id="lockCode" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="קוד כניסה" style="width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border-radius:12px;border:1px solid #444;background:#1d1f25;color:#fff;text-align:center;letter-spacing:2px" dir="ltr">
+    <input id="lockCode" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="12" spellcheck="false" placeholder="קוד כניסה" style="width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border-radius:12px;border:1px solid #444;background:#1d1f25;color:#fff;text-align:center;letter-spacing:2px" dir="ltr">
     <button style="margin-top:12px;width:100%;font-size:17px;padding:12px;border-radius:12px;border:0;background:#ff5a1f;color:#fff;font-weight:700">כניסה</button>
     <p id="lockMsg" style="min-height:22px;margin:12px 0 0;color:#ffb199;font-size:14px"></p>
   </form>
